@@ -552,7 +552,7 @@ async function renderAdmin(){
   body.innerHTML = head + '<p style="color:var(--muted)">Data များ ရယူနေပါသည်…</p>';
   let leads=[], bookings=[];
   try{ leads=await dbListLeads(); bookings=await dbListBookings(); }
-  catch(e){ body.innerHTML=head+'<div class="err">Data ရယူရာတွင် အခက်အခဲ ရှိပါသည်။</div>'; return; }
+  catch(e){ body.innerHTML=head+'<div class="err">Data ရယူရာတွင် အခက်အခဲ ရှိပါသည်။<br><small>'+esc(e && e.message ? e.message : e)+'</small></div>'; return; }
   const today=dateStr(new Date());
   const pending=bookings.filter(b=>b.status==='Pending').length;
   const todayCount=bookings.filter(b=>b.booking_date===today).length;
