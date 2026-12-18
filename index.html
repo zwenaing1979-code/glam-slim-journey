@@ -188,9 +188,10 @@ const LocalDB = {
 
 async function dbInsertLead(lead){
   if(sb){
-    const {data,error} = await sb.from('leads').insert(lead).select('id').single();
+    const id = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);}));
+    const {error} = await sb.from('leads').insert(Object.assign({id}, lead));
     if(error) throw error;
-    return data.id;
+    return id;
   }
   const leads = LocalDB.read('glam_leads');
   const id = 'local-' + Date.now();
