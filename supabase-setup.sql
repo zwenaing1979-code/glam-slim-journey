@@ -42,7 +42,13 @@ create unique index if not exists bookings_one_per_slot
   on public.bookings (booking_date, time_slot)
   where status <> 'Cancelled';
 
--- 2) Row Level Security
+-- 2) Table privileges (PostgREST အတွက် လိုအပ်ပါသည်)
+grant insert on public.leads to anon;
+grant insert on public.bookings to anon;
+grant select, insert, update, delete on public.leads to authenticated;
+grant select, insert, update, delete on public.bookings to authenticated;
+
+-- 3) Row Level Security
 alter table public.leads enable row level security;
 alter table public.bookings enable row level security;
 
