@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GLAM Slim Journey — Weightloss Program Assessment</title>
+<meta name="description" content="GLAM Beauty Clinic ၏ Weightloss Program အတွက် ၃ မိနစ် Assessment နှင့် အခမဲ့ Consultation Booking">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+:root{
+  --bg:#101010; --panel:#1b1b1b; --panel2:#232323; --line:#333;
+  --gold:#c9a227; --gold2:#e6c85c; --mint:#7fd8be; --text:#f2efe6; --muted:#b9b3a4;
+  --red:#e5484d; --orange:#f08c2e; --green:#3fb97f; --blue:#5aa7e8;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Myanmar',system-ui,sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:20px 18px 48px;min-height:100vh}
+.logo{display:block;margin:6px auto 4px;width:min(280px,72%);height:auto}
+h1{font-size:26px;line-height:1.5;text-align:center;margin:14px 0 8px;font-weight:800}
+.sub{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.8;margin:0 6px 18px}
+.trust{display:flex;gap:10px;margin:14px 0 20px}
+.trust div{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.trust b{display:block;font-size:20px;margin-bottom:2px}
+.tiers{display:flex;flex-direction:column;gap:10px;margin:8px 0 22px}
+.tier{background:linear-gradient(160deg,#20201c,#171713);border:1px solid #4a3f1c;border-radius:16px;padding:16px}
+.tier h3{margin:0 0 4px;font-size:17px;color:var(--gold2)}
+.tier p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:16.5px;font-weight:700;font-family:inherit;cursor:pointer;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#181510}
+.btn:active{opacity:.85}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.9;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.progress{height:8px;background:#2a2a2a;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold2));width:0;transition:width .3s}
+.stepmeta{font-size:12.5px;color:var(--muted);text-align:right}
+.q{font-size:20px;font-weight:700;line-height:1.7;margin:14px 0 16px}
+.chips{display:flex;flex-direction:column;gap:10px}
+.chip{background:var(--panel);border:1.5px solid var(--line);color:var(--text);border-radius:14px;padding:15px 16px;font-size:15.5px;font-family:inherit;text-align:left;cursor:pointer}
+.chip.sel{border-color:var(--gold);background:#2a2513;color:#ffe9a8}
+input[type=number],input[type=text],input[type=tel],input[type=email],input[type=password],select{
+  width:100%;background:var(--panel);border:1.5px solid var(--line);color:var(--text);
+  border-radius:14px;padding:15px 16px;font-size:16px;font-family:inherit;margin-bottom:12px}
+label.fl{display:block;font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.navrow{display:flex;gap:10px;margin-top:20px}
+.navrow .btn{flex:1}
+.bmilive{text-align:center;font-size:15px;color:var(--mint);margin:4px 0 10px;min-height:24px}
+.badge{border-radius:18px;padding:20px 16px;text-align:center;margin:16px 0}
+.badge .bt{font-size:21px;font-weight:800;line-height:1.6}
+.badge .bd{font-size:14px;line-height:1.85;margin-top:6px;opacity:.95}
+.b-red{background:linear-gradient(160deg,#5a1416,#3a0d0f);border:1.5px solid var(--red);color:#ffd9da}
+.b-orange{background:linear-gradient(160deg,#4d2c0d,#33200b);border:1.5px solid var(--orange);color:#ffe3c2}
+.b-green{background:linear-gradient(160deg,#0f3a26,#0b2a1c);border:1.5px solid var(--green);color:#cdf3dd}
+.b-blue{background:linear-gradient(160deg,#12304d,#0d2236);border:1.5px solid var(--blue);color:#d3e9ff}
+.scale{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#5aa7e8 0 18%,#3fb97f 18% 45%,#f5c542 45% 62%,#f08c2e 62% 78%,#e5484d 78% 100%);margin:26px 2px 8px}
+.scale .mk{position:absolute;top:-7px;width:4px;height:28px;background:#fff;border-radius:2px;box-shadow:0 0 6px rgba(0,0,0,.7)}
+.scalelabels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.bmival{text-align:center;font-size:30px;font-weight:800;margin:6px 0 0}
+.bmicat{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 8px}
+.advisory{background:#2a2513;border:1px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.85;margin:14px 0;color:#ffe9a8}
+.disclaimer{font-size:12.5px;color:var(--muted);line-height:1.85;border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.datebtn{background:var(--panel);border:1.5px solid var(--line);color:var(--text);border-radius:12px;padding:10px 4px;font-family:inherit;font-size:13px;cursor:pointer;line-height:1.6}
+.datebtn.sel{border-color:var(--gold);background:#2a2513;color:#ffe9a8}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.slot{background:var(--panel);border:1.5px solid var(--line);color:var(--text);border-radius:12px;padding:13px 4px;font-family:inherit;font-size:14.5px;cursor:pointer}
+.slot.sel{border-color:var(--gold);background:#2a2513;color:#ffe9a8}
+.slot:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.refcode{text-align:center;font-size:26px;font-weight:800;color:var(--gold2);letter-spacing:1px;margin:10px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;font-size:14.5px;line-height:1.9}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top;line-height:1.6}
+th{color:var(--gold2)}
+.counts{display:flex;gap:10px;margin:14px 0}
+.counts div{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.counts b{display:block;font-size:22px;color:var(--gold2)}
+.counts span{font-size:12px;color:var(--muted)}
+.smallbtn{background:#3a1416;border:1px solid var(--red);color:#ffb3b5;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:12px;cursor:pointer}
+.stsel{width:auto;padding:5px 8px;font-size:12.5px;margin:0;border-radius:8px}
+.err{background:#3a1416;border:1px solid var(--red);color:#ffd9da;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.8;margin:12px 0}
+.note{background:#132a22;border:1px solid var(--green);color:#cdf3dd;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.85;margin:12px 0}
+a.adminlink{color:var(--muted);font-size:12.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="screen-home">
+  <img class="logo" src="assets/glam-logo.png" alt="GLAM Beauty Clinic">
+  <h1>သင့်ရဲ့ Weight Loss Journey ကို<br>ဒီနေ့ စတင်ပါ</h1>
+  <p class="sub">သင့်အတွက် သီးသန့် ပြင်ဆင်ထားတဲ့ Program နဲ့ သဘာဝကျတဲ့ ရလဒ်ဆီကို ဦးတည်ပါ။ ၃ မိနစ် Assessment ဖြေပြီး အခမဲ့ Consultation Book လုပ်ပါ။</p>
+  <div class="trust">
+    <div><b>🎯</b>သီးသန့်<br>Personalized Plan</div>
+    <div><b>🔁</b>ပုံမှန်<br>Follow-up</div>
+    <div><b>🔒</b>လျှို့ဝှက်<br>Private Consultation</div>
+  </div>
+  <div class="tiers">
+    <div class="tier"><h3>Kickstart</h3><p>ဆေးထိုးပြီး ဝိတ်ချတာကို အခုမှ ပထမဆုံး စတင်မည့်သူများအတွက်</p></div>
+    <div class="tier"><h3>Transform</h3><p>ရည်မှန်းချက် အလယ်အလတ်ရှိသူများအတွက် အဆင့်လိုက် Program</p></div>
+    <div class="tier"><h3>Elite Reset</h3><p>ရည်မှန်းချက် ကြီးမားသူများအတွက် အပြည့်အဝ Program</p></div>
+  </div>
+  <button class="btn" onclick="startQuiz()">၃ မိနစ် Assessment စရန်</button>
+  <div class="footer">
+    GLAM Beauty Clinic<br>
+    အမှတ် ၃၂ (ဃ)၊ အောင်ချမ်းသာလမ်း၊ ရန်ကင်းမြို့နယ်၊ ရန်ကုန်မြို့<br>
+    09 440 450 920 · 09 446 380 660 · 09 942 472 091<br>
+    <a class="adminlink" href="#/admin">Admin Login</a>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="screen-quiz" class="hidden">
+  <div class="stepmeta" id="stepmeta"></div>
+  <div class="progress"><i id="progbar"></i></div>
+  <div id="quizbody"></div>
+  <div class="navrow">
+    <button class="btn secondary" id="btnback" onclick="quizBack()">နောက်သို့</button>
+    <button class="btn" id="btnnext" onclick="quizNext()">ရှေ့သို့</button>
+  </div>
+</section>
+
+<!-- STOP (under 18) -->
+<section id="screen-stop" class="hidden">
+  <img class="logo" src="assets/glam-logo.png" alt="GLAM">
+  <div class="card" style="text-align:center">
+    <p style="font-size:17px;font-weight:700">ဤ Program သည် အသက် ၁၈ နှစ်အထက်အတွက်သာ ဖြစ်ပါသည်</p>
+    <p>အသေးစိတ် သိရှိလိုပါက Clinic သို့ ဆက်သွယ် မေးမြန်းနိုင်ပါသည်။</p>
+    <p>09 440 450 920 · 09 446 380 660 · 09 942 472 091</p>
+  </div>
+  <button class="btn secondary" onclick="goHome()">Home သို့ ပြန်သွားရန်</button>
+</section>
+
+<!-- RESULT -->
+<section id="screen-result" class="hidden">
+  <div id="resultbody"></div>
+</section>
+
+<!-- BOOKING -->
+<section id="screen-booking" class="hidden">
+  <h1 style="font-size:22px">အခမဲ့ Consultation Booking</h1>
+  <p class="sub">ရက်နှင့် အချိန်ကို ရွေးချယ်ပါ။ Staff က အတည်ပြုချက် ပြန်ဆက်သွယ်ပေးပါမည်။</p>
+  <label class="fl">ရက် ရွေးရန်</label>
+  <div class="dates" id="dates"></div>
+  <label class="fl">အချိန် ရွေးရန်</label>
+  <div class="slots" id="slots"></div>
+  <div id="bookerr"></div>
+  <label class="fl">အမည်</label>
+  <input type="text" id="bk-name">
+  <label class="fl">ဖုန်းနံပါတ်</label>
+  <input type="tel" id="bk-phone">
+  <div class="navrow">
+    <button class="btn secondary" onclick="show('result')">နောက်သို့</button>
+    <button class="btn" id="btnbook" onclick="submitBooking()">Booking တင်မယ်</button>
+  </div>
+  <p class="disclaimer">ရလဒ်များသည် တစ်ဦးချင်းအလိုက် ကွာခြားနိုင်ပါသည်။ ဤ Assessment သည် ဆေးဘက်ဆိုင်ရာ အကြံပြုချက် မဟုတ်ပါ။</p>
+</section>
+
+<!-- CONFIRMATION -->
+<section id="screen-confirm" class="hidden">
+  <img class="logo" src="assets/glam-logo.png" alt="GLAM" style="width:min(200px,55%)">
+  <h1 style="font-size:22px">Booking လက်ခံရရှိပါပြီ ✅</h1>
+  <div class="card" id="confirmbody" style="text-align:center"></div>
+  <p class="sub">Staff က ဖုန်း သို့မဟုတ် Messenger ဖြင့် အတည်ပြုချက် ပြန်ဆက်သွယ်ပေးပါမည်။</p>
+  <button class="btn secondary" onclick="goHome()">Home သို့ ပြန်သွားရန်</button>
+</section>
+
+<!-- ADMIN -->
+<section id="screen-admin" class="hidden">
+  <div id="adminbody"></div>
+</section>
+
+</div>
+<script>
+/* ============ Data layer (Supabase or local demo mode) ============ */
+const CFG = window.GLAM_CONFIG || {};
+const SB_READY = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !CFG.SUPABASE_URL.includes('YOUR-PROJECT'));
+const sb = SB_READY ? window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY) : null;
+
+const LocalDB = {
+  read(k){ try{ return JSON.parse(localStorage.getItem(k)) || []; }catch(e){ return []; } },
+  write(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+async function dbInsertLead(lead){
+  if(sb){
+    const {data,error} = await sb.from('leads').insert(lead).select('id').single();
+    if(error) throw error;
+    return data.id;
+  }
+  const leads = LocalDB.read('glam_leads');
+  const id = 'local-' + Date.now();
+  leads.push(Object.assign({id, created_at:new Date().toISOString()}, lead));
+  LocalDB.write('glam_leads', leads);
+  return id;
+}
+async function dbInsertBooking(bk){
+  if(sb){
+    const {error} = await sb.from('bookings').insert(bk);
+    if(error) throw error;
+    return;
+  }
+  const bks = LocalDB.read('glam_bookings');
+  if(bks.some(b=>b.booking_date===bk.booking_date && b.time_slot===bk.time_slot && b.status!=='Cancelled')){
+    const e=new Error('slot_taken'); e.code='slot_taken'; throw e;
+  }
+  bks.push(Object.assign({id:'local-b-'+Date.now(), created_at:new Date().toISOString()}, bk));
+  LocalDB.write('glam_bookings', bks);
+}
+async function dbBookedSlots(dateStr){
+  if(sb){
+    const {data,error} = await sb.from('slot_availability').select('time_slot').eq('booking_date', dateStr);
+    if(error) throw error;
+    return data.map(r=>r.time_slot);
+  }
+  return LocalDB.read('glam_bookings').filter(b=>b.booking_date===dateStr && b.status!=='Cancelled').map(b=>b.time_slot);
+}
+async function dbListLeads(){
+  if(sb){ const {data,error}=await sb.from('leads').select('*').order('created_at',{ascending:false}); if(error) throw error; return data; }
+  return LocalDB.read('glam_leads').slice().reverse();
+}
+async function dbListBookings(){
+  if(sb){ const {data,error}=await sb.from('bookings').select('*').order('booking_date',{ascending:true}); if(error) throw error; return data; }
+  return LocalDB.read('glam_bookings');
+}
+async function dbUpdateBookingStatus(id,status){
+  if(sb){ const {error}=await sb.from('bookings').update({status}).eq('id',id); if(error) throw error; return; }
+  const bks=LocalDB.read('glam_bookings'); const b=bks.find(x=>x.id===id); if(b){b.status=status; LocalDB.write('glam_bookings',bks);}
+}
+async function dbDeleteLead(id){
+  if(sb){ const {error}=await sb.from('leads').delete().eq('id',id); if(error) throw error; return; }
+  LocalDB.write('glam_leads', LocalDB.read('glam_leads').filter(l=>l.id!==id));
+  LocalDB.write('glam_bookings', LocalDB.read('glam_bookings').filter(b=>b.lead_id!==id));
+}
+
+/* ============ App state ============ */
+const A = {}; // answers
+let stepIdx = 0;
+let steps = [];
+
+function show(name){
+  ['home','quiz','stop','result','booking','confirm','admin'].forEach(s=>{
+    document.getElementById('screen-'+s).classList.toggle('hidden', s!==name);
+  });
+  window.scrollTo(0,0);
+}
+function goHome(){ location.hash=''; show('home'); }
+
+function buildSteps(){
+  steps = [
+    {id:'gender', q:'ကျား / မ ရွေးပါ', type:'chips', opts:['ကျား','မ']},
+    {id:'age', q:'သင့်အသက် ဘယ်လောက်လဲ', type:'age'},
+    {id:'body', q:'အရပ်နှင့် ကိုယ်အလေးချိန် ထည့်ပါ', type:'body'},
+    {id:'goal', q:'ဝိတ် ဘယ်လောက် ချချင်ပါသလဲ', type:'chips', opts:['5–10 lb','10–20 lb','20–30 lb','30 lb+']},
+    {id:'timeline', q:'ဘယ်လောက် အချိန်အတွင်း ချချင်ပါသလဲ', type:'chips', opts:['၁ လအတွင်း','၂–၃ လ','အလျင်မလိုပါ']},
+    {id:'lifestyle', q:'သင့်နေထိုင်မှုပုံစံက ဘယ်လိုမျိုးလဲ', type:'chips', opts:['ရုံးထိုင်အလုပ်','လှုပ်ရှားမှုများသောအလုပ်','အိမ်မှာအများဆုံး']},
+    {id:'exercise', q:'လေ့ကျင့်ခန်း လုပ်လေ့ ရှိပါသလား', type:'chips', opts:['ပုံမှန်လုပ်သည်','တစ်ခါတစ်ရံ','ရှားရှားပါးပါး']},
+    {id:'attempts', q:'ယခင်က ဝိတ်ချဖို့ ကြိုးစားဖူးတဲ့ နည်းလမ်းများ (အများဆုံး ရွေးနိုင်ပါသည်)', type:'multi', opts:['အစားလျှော့ခြင်း','လေ့ကျင့်ခန်း','ဆေးဝါး-ဖြည့်စွက်စာ','မလုပ်ဖူးပါ']},
+    {id:'injection', q:'ဆေးထိုးပြီး ဝိတ်ချဖူးလား', type:'chips', opts:['ထိုးဖူးတယ်','မထိုးဖူးပါ']},
+  ];
+  if(A.injection==='ထိုးဖူးတယ်'){
+    steps.push({id:'inj_type', q:'ဘာဆေးအမျိုးအစား ထိုးခဲ့တာလဲ', type:'injtype', opts:['Tirzepatide','Semaglutide','Mounjaro','GLP-1 (အခြား)','အခြား','မမှတ်မိပါ']});
+    steps.push({id:'inj_dose', q:'နောက်ဆုံး ထိုးခဲ့ဖူးတဲ့ Dose ပမာဏ', type:'dose'});
+    steps.push({id:'inj_when', q:'ဘယ်တုန်းက ထိုးခဲ့ဖူးတာလဲ', type:'chips', opts:['ဒီနှစ်အတွင်း','၁ နှစ်အတွင်း','၁ နှစ်ကျော်ပြီ']});
+    steps.push({id:'inj_stopped', q:'ဆေးထိုးတာ ရပ်ထားတာ ဘယ်လောက်ကြာပြီလဲ', type:'chips', opts:['လက်ရှိ ထိုးနေဆဲ','၁ လအောက်','၁–၃ လ','၃–၆ လ','၆ လကျော်']});
+  }
+  steps.push({id:'health', q:'အောက်ပါ ကျန်းမာရေး အခြေအနေများ ရှိပါသလား (အများဆုံး ရွေးနိုင်ပါသည်)', type:'multi', opts:['ဆီးချို','သွေးတိုး','သိုင်းရွိုက်','မရှိပါ']});
+  steps.push({id:'contact', q:'Result ကြည့်ရန် အမည် နှင့် ဖုန်းနံပါတ် ထည့်ပါ', type:'contact'});
+}
+
+function startQuiz(){
+  Object.keys(A).forEach(k=>delete A[k]);
+  stepIdx = 0; buildSteps(); renderStep(); show('quiz');
+}
+
+function renderStep(){
+  const st = steps[stepIdx];
+  document.getElementById('stepmeta').textContent = 'အဆင့် ' + (stepIdx+1) + ' / ' + steps.length;
+  document.getElementById('progbar').style.width = Math.round((stepIdx+1)/steps.length*100) + '%';
+  document.getElementById('btnback').style.visibility = stepIdx===0 ? 'hidden' : 'visible';
+  document.getElementById('btnnext').textContent = stepIdx===steps.length-1 ? 'Result ကြည့်မယ်' : 'ရှေ့သို့';
+  const b = document.getElementById('quizbody');
+  let h = '<div class="q">'+st.q+'</div>';
+  if(st.type==='chips' || st.type==='injtype'){
+    h += '<div class="chips">' + st.opts.map(o=>'<button class="chip'+(A[st.id]===o?' sel':'')+'" onclick="pickChip(\''+st.id+'\',\''+o+'\')">'+o+'</button>').join('') + '</div>';
+    if(st.type==='injtype' && A.inj_type==='အခြား'){
+      h += '<div style="height:12px"></div><input type="text" id="inj-other" placeholder="ဆေးအမည် ရေးပါ" value="'+(A.inj_other||'')+'">';
+    }
+  } else if(st.type==='multi'){
+    const sel = A[st.id] || [];
+    h += '<div class="chips">' + st.opts.map(o=>'<button class="chip'+(sel.includes(o)?' sel':'')+'" onclick="toggleMulti(\''+st.id+'\',\''+o+'\')">'+o+'</button>').join('') + '</div>';
+  } else if(st.type==='age'){
+    h += '<input type="number" id="age-in" inputmode="numeric" placeholder="အသက် (နှစ်)" value="'+(A.age||'')+'">';
+  } else if(st.type==='body'){
+    h += '<div class="row"><div><label class="fl">အရပ် (ပေ)</label><input type="number" id="ft-in" inputmode="numeric" placeholder="ပေ" value="'+(A.height_ft||'')+'" oninput="liveBMI()"></div>'
+       + '<div><label class="fl">အရပ် (လက်မ)</label><input type="number" id="in-in" inputmode="numeric" placeholder="လက်မ" value="'+(A.height_in||'')+'" oninput="liveBMI()"></div></div>'
+       + '<label class="fl">ကိုယ်အလေးချိန် (ပေါင် / lb)</label><input type="number" id="lb-in" inputmode="numeric" placeholder="ပေါင်" value="'+(A.weight_lb||'')+'" oninput="liveBMI()">'
+       + '<div class="bmilive" id="bmilive"></div>';
+  } else if(st.type==='dose'){
+    const doses = doseOptions();
+    h += '<div class="chips">' + doses.map(o=>'<button class="chip'+(A.inj_dose===o?' sel':'')+'" onclick="pickChip(\'inj_dose\',\''+o+'\')">'+o+'</button>').join('') + '</div>';
+    if(doseNeedsText()){
+      h += '<div style="height:12px"></div><input type="text" id="dose-text" placeholder="Dose ပမာဏ ရေးပါ (ဥပမာ 5 mg)" value="'+(A.inj_dose_text||'')+'">';
+    }
+  } else if(st.type==='contact'){
+    h += '<label class="fl">အမည်</label><input type="text" id="ct-name" placeholder="အမည်" value="'+(A.name||'')+'">'
+       + '<label class="fl">ဖုန်းနံပါတ်</label><input type="tel" id="ct-phone" placeholder="09xxxxxxxxx" value="'+(A.phone||'')+'">';
+  }
+  h += '<div id="qerr"></div>';
+  b.innerHTML = h;
+  if(st.type==='body') liveBMI();
+}
+
+function doseOptions(){
+  const t = A.inj_type;
+  if(t==='Tirzepatide' || t==='Mounjaro') return ['2.5 mg','5 mg','7.5 mg','10 mg','12.5 mg','15 mg','မမှတ်မိပါ'];
+  if(t==='Semaglutide') return ['0.25 mg','0.5 mg','1 mg','1.7 mg','2 mg','2.4 mg','မမှတ်မိပါ'];
+  return ['မမှတ်မိပါ'];
+}
+function doseNeedsText(){ return !['Tirzepatide','Mounjaro','Semaglutide'].includes(A.inj_type); }
+
+function pickChip(id,val){ A[id]=val; renderStep(); }
+function toggleMulti(id,val){
+  A[id] = A[id] || [];
+  if(val==='မရှိပါ' || val==='မလုပ်ဖူးပါ'){ A[id]=[val]; }
+  else{
+    A[id] = A[id].filter(x=>x!=='မရှိပါ' && x!=='မလုပ်ဖူးပါ');
+    const i = A[id].indexOf(val);
+    if(i>=0) A[id].splice(i,1); else A[id].push(val);
+  }
+  renderStep();
+}
+function calcBMI(){
+  const ft=parseFloat(A.height_ft), inch=parseFloat(A.height_in), lb=parseFloat(A.weight_lb);
+  const totalIn = (isNaN(ft)?0:ft*12) + (isNaN(inch)?0:inch);
+  if(!totalIn || isNaN(lb) || lb<=0) return null;
+  return 703*lb/(totalIn*totalIn);
+}
+function liveBMI(){
+  A.height_ft = document.getElementById('ft-in').value;
+  A.height_in = document.getElementById('in-in').value;
+  A.weight_lb = document.getElementById('lb-in').value;
+  const bmi = calcBMI();
+  document.getElementById('bmilive').textContent = bmi ? ('သင့် BMI: ' + bmi.toFixed(1)) : '';
+}
+function qError(msg){ document.getElementById('qerr').innerHTML = '<div class="err">'+msg+'</div>'; }
+
+function quizBack(){ if(stepIdx>0){ stepIdx--; renderStep(); } }
+function quizNext(){
+  const st = steps[stepIdx];
+  if(st.type==='chips' || st.type==='injtype'){
+    if(!A[st.id]) return qError('တစ်ခုခု ရွေးချယ်ပေးပါ။');
+    if(st.type==='injtype' && A.inj_type==='အခြား'){
+      A.inj_other = document.getElementById('inj-other').value.trim();
+      if(!A.inj_other) return qError('ဆေးအမည် ရေးပေးပါ။');
+    }
+    if(st.id==='injection'){ buildSteps(); }
+  } else if(st.type==='multi'){
+    if(!A[st.id] || !A[st.id].length) return qError('အနည်းဆုံး တစ်ခု ရွေးချယ်ပေးပါ။');
+  } else if(st.type==='age'){
+    A.age = document.getElementById('age-in').value;
+    const age = parseInt(A.age,10);
+    if(!age || age<5 || age>110) return qError('အသက်ကို မှန်ကန်စွာ ထည့်ပေးပါ။');
+    if(age<18){ show('stop'); return; }
+  } else if(st.type==='body'){
+    liveBMI();
+    if(!calcBMI()) return qError('အရပ်နှင့် ကိုယ်အလေးချိန်ကို မှန်ကန်စွာ ထည့်ပေးပါ။');
+  } else if(st.type==='dose'){
+    if(doseNeedsText()){
+      A.inj_dose_text = document.getElementById('dose-text').value.trim();
+      if(A.inj_dose!=='မမှတ်မိပါ' && !A.inj_dose_text) return qError('Dose ပမာဏ ရေးပေးပါ သို့မဟုတ် "မမှတ်မိပါ" ကို ရွေးပါ။');
+    } else if(!A.inj_dose) return qError('Dose ပမာဏ ရွေးချယ်ပေးပါ။');
+  } else if(st.type==='contact'){
+    A.name = document.getElementById('ct-name').value.trim();
+    A.phone = document.getElementById('ct-phone').value.trim();
+    if(!A.name) return qError('အမည် ထည့်ပေးပါ။');
+    if(!/^[0-9+\-\s]{7,15}$/.test(A.phone)) return qError('ဖုန်းနံပါတ်ကို မှန်ကန်စွာ ထည့်ပေးပါ။');
+  }
+  if(stepIdx < steps.length-1){ stepIdx++; renderStep(); }
+  else renderResult();
+}
+</script>
+<script>
+/* ============ Result ============ */
+function bmiBadge(bmi){
+  if(bmi>=35) return {cls:'b-red', t:'သင် ဝိတ်ချဖို့ အရေးပေါ် လိုအပ်နေပါပြီ', d:'BMI အရမ်းမြင့်နေပြီး အဝလွန်နေပါသည်။ အဝလွန်ခြင်းသည် ကျန်းမာရေးအန္တရာယ်များ မြင့်တက်စေနိုင်သဖြင့် အချိန်မီ စတင်ရန် အကြံပြုပါသည်။'};
+  if(bmi>=30) return {cls:'b-red', t:'သင် ဝိတ်ချဖို့ လိုအပ်နေပါပြီ', d:'BMI မြင့်နေပြီး အဝလွန်အဆင့်တွင် ရှိနေပါသည်။ အချိန်မီ ထိန်းချုပ်ရန် လိုအပ်နေပါပြီ။'};
+  if(bmi>=25) return {cls:'b-orange', t:'အဝလွန်အဆင့် စတင်နေပါပြီ', d:'BMI က ပုံမှန်ထက် မြင့်နေပါသည်။ စောစောစတင်လျှင် ပိုမို လွယ်ကူစွာ ထိန်းချုပ်နိုင်ပါသည်။'};
+  if(bmi>=18.5) return {cls:'b-green', t:'BMI ပုံမှန်အဆင့်တွင် ရှိပါသည်', d:'ကျန်တဲ့ ကျန်းမာရေး အချက်အလက်များအရ သင်လိုတဲ့ ဝိတ်ကို ချဖို့ ဖြစ်နိုင်ပါတယ်။'};
+  return {cls:'b-blue', t:'ကိုယ်အလေးချိန် နည်းနေပါသည်', d:'ဝိတ်ချရန် မသင့်သေးပါ။ Consultation တွင် အရင် ဆွေးနွေးတိုင်ပင်ပါ။'};
+}
+function bmiCat(bmi){
+  if(bmi>=35) return 'အဝလွန် (အဆင့် ၂+)';
+  if(bmi>=30) return 'အဝလွန်';
+  if(bmi>=25) return 'အဝလွန်အဆင့် စတင်';
+  if(bmi>=18.5) return 'ပုံမှန်';
+  return 'ကိုယ်အလေးချိန် နည်း';
+}
+function recommendTier(bmi){
+  if(A.injection!=='ထိုးဖူးတယ်') return {name:'Kickstart', desc:'ဆေးထိုးပြီး ဝိတ်ချတာကို အခုမှ ပထမဆုံး စတင်မည့်သူများအတွက်'};
+  if(A.goal==='30 lb+' || A.goal==='20–30 lb' || bmi>=30) return {name:'Elite Reset', desc:'ရည်မှန်းချက် ကြီးမားသူများအတွက် အပြည့်အဝ Program'};
+  return {name:'Transform', desc:'ရည်မှန်းချက် အလယ်အလတ်ရှိသူများအတွက် အဆင့်လိုက် Program'};
+}
+function renderResult(){
+  const bmi = calcBMI();
+  const badge = bmiBadge(bmi);
+  const tier = recommendTier(bmi);
+  A._bmi = Math.round(bmi*10)/10; A._tier = tier.name;
+  const pos = Math.max(0, Math.min(100, (bmi-14)/(42-14)*100));
+  const healthFlags = (A.health||[]).filter(x=>x!=='မရှိပါ');
+  const needAdvise = healthFlags.length>0 || A.inj_stopped==='လက်ရှိ ထိုးနေဆဲ';
+  const underweight = bmi<18.5;
+  let h = '';
+  h += '<div class="badge '+badge.cls+'"><div class="bt">'+badge.t+'</div><div class="bd">'+badge.d+'</div></div>';
+  h += '<div class="bmival">BMI '+bmi.toFixed(1)+'</div><div class="bmicat">'+bmiCat(bmi)+'</div>';
+  h += '<div class="scale"><div class="mk" style="left:'+pos+'%"></div></div>';
+  h += '<div class="scalelabels"><span>နည်း</span><span>ပုံမှန်</span><span>မြင့်</span><span>အဝလွန်</span></div>';
+  if(!underweight){
+    h += '<div class="tier" style="margin-top:20px"><h3>အကြံပြုသည့် Program: '+tier.name+'</h3><p>'+tier.desc+'</p>'
+       + '<p style="margin-top:8px">ပါဝင်မည့်အရာများ — Consultation၊ သီးသန့် Plan၊ Follow-up Session များ</p>'
+       + '<p style="margin-top:8px;color:var(--gold2)">ဈေးနှုန်းအသေးစိတ်ကို Consultation တွင် ဆွေးနွေးပေးပါမည်</p></div>';
+  }
+  if(needAdvise){
+    h += '<div class="advisory">သင့်အခြေအနေအရ Consultation တွင် အရင် ဆွေးနွေးတိုင်ပင်ရန် အကြံပြုပါသည်။</div>';
+  }
+  h += '<button class="btn" onclick="openBooking()">အခမဲ့ Consultation ရယူမယ်</button>';
+  h += '<p class="disclaimer">ရလဒ်များသည် တစ်ဦးချင်းအလိုက် ကွာခြားနိုင်ပါသည်။ ဤ Assessment သည် ဆေးဘက်ဆိုင်ရာ အကြံပြုချက် မဟုတ်ပါ။</p>';
+  document.getElementById('resultbody').innerHTML = h;
+  show('result');
+}
+
+/* ============ Booking ============ */
+const SLOT_TIMES = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+let bkDate = null, bkSlot = null;
+function dateStr(d){ return d.toISOString().slice(0,10); }
+function openBooking(){
+  bkDate=null; bkSlot=null;
+  document.getElementById('bk-name').value = A.name||'';
+  document.getElementById('bk-phone').value = A.phone||'';
+  document.getElementById('bookerr').innerHTML='';
+  const wrap = document.getElementById('dates');
+  const days=['နွေ','လာ','ဂါ','ဟူး','ကြာ','သော','နေ'];
+  let h='';
+  for(let i=0;i<14;i++){
+    const d=new Date(); d.setDate(d.getDate()+i);
+    const ds=dateStr(d);
+    h += '<button class="datebtn" data-d="'+ds+'" onclick="pickDate(\''+ds+'\')">'+days[d.getDay()]+'<br><b>'+d.getDate()+'</b>/'+(d.getMonth()+1)+'</button>';
+  }
+  wrap.innerHTML=h;
+  document.getElementById('slots').innerHTML='<p style="color:var(--muted);font-size:14px">ရက် အရင် ရွေးပါ</p>';
+  show('booking');
+}
+async function pickDate(ds){
+  bkDate=ds; bkSlot=null;
+  document.querySelectorAll('.datebtn').forEach(b=>b.classList.toggle('sel', b.dataset.d===ds));
+  const wrap=document.getElementById('slots');
+  wrap.innerHTML='<p style="color:var(--muted);font-size:14px">အချိန်များ စစ်ဆေးနေပါသည်…</p>';
+  let taken=[];
+  try{ taken = await dbBookedSlots(ds); }catch(e){ taken=[]; }
+  wrap.innerHTML = SLOT_TIMES.map(t=>{
+    const full = taken.includes(t);
+    return '<button class="slot" '+(full?'disabled':'')+' onclick="pickSlot(\''+t+'\')">'+t+(full?' ပြည့်ပြီး':'')+'</button>';
+  }).join('');
+}
+function pickSlot(t){
+  bkSlot=t;
+  document.querySelectorAll('.slot').forEach(b=>b.classList.toggle('sel', b.textContent.startsWith(t)));
+}
+function makeRef(){
+  const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let r='';
+  for(let i=0;i<4;i++) r+=chars[Math.floor(Math.random()*chars.length)];
+  return 'GLAM-'+r;
+}
+async function submitBooking(){
+  const err=document.getElementById('bookerr');
+  const name=document.getElementById('bk-name').value.trim();
+  const phone=document.getElementById('bk-phone').value.trim();
+  if(!bkDate) { err.innerHTML='<div class="err">ရက် ရွေးချယ်ပေးပါ။</div>'; return; }
+  if(!bkSlot) { err.innerHTML='<div class="err">အချိန် ရွေးချယ်ပေးပါ။</div>'; return; }
+  if(!name || !/^[0-9+\-\s]{7,15}$/.test(phone)) { err.innerHTML='<div class="err">အမည်နှင့် ဖုန်းနံပါတ်ကို မှန်ကန်စွာ ထည့်ပေးပါ။</div>'; return; }
+  const btn=document.getElementById('btnbook'); btn.disabled=true; btn.textContent='တင်နေပါသည်…';
+  try{
+    const lead = {
+      name, phone, gender:A.gender||null, age:parseInt(A.age,10)||null,
+      height_ft:parseFloat(A.height_ft)||null, height_in:parseFloat(A.height_in)||null,
+      weight_lb:parseFloat(A.weight_lb)||null, bmi:A._bmi||null,
+      goal_lb_band:A.goal||null, timeline:A.timeline||null, lifestyle:A.lifestyle||null,
+      exercise:A.exercise||null, previous_attempts:A.attempts||[],
+      injection_used: A.injection==='ထိုးဖူးတယ်',
+      injection_type: A.injection==='ထိုးဖူးတယ်' ? (A.inj_type==='အခြား' ? (A.inj_other||'အခြား') : (A.inj_type||null)) : null,
+      last_dose: A.injection==='ထိုးဖူးတယ်' ? (A.inj_dose==='မမှတ်မိပါ' ? 'မမှတ်မိပါ' : (A.inj_dose || A.inj_dose_text || null)) : null,
+      injection_when: A.inj_when||null, injection_stopped: A.inj_stopped||null,
+      health_flags: A.health||[], recommended_tier: A._tier||null
+    };
+    const leadId = await dbInsertLead(lead);
+    const ref = makeRef();
+    await dbInsertBooking({lead_id:leadId, booking_date:bkDate, time_slot:bkSlot, status:'Pending', reference:ref});
+    const d=new Date(bkDate+'T00:00:00');
+    document.getElementById('confirmbody').innerHTML =
+      '<div>Booking Reference</div><div class="refcode">'+ref+'</div>'
+      + '<div>'+name+'</div><div>'+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' · '+bkSlot+'</div>'
+      + '<div style="margin-top:10px;color:var(--muted)">GLAM Beauty Clinic<br>အမှတ် ၃၂ (ဃ)၊ အောင်ချမ်းသာလမ်း၊ ရန်ကင်းမြို့နယ်၊ ရန်ကုန်မြို့<br>09 440 450 920 · 09 446 380 660 · 09 942 472 091</div>';
+    show('confirm');
+  }catch(e){
+    const taken = (e && (e.code==='23505' || e.code==='slot_taken'));
+    err.innerHTML='<div class="err">'+(taken?'ရွေးထားတဲ့ အချိန် ပြည့်သွားပါပြီ။ အခြားအချိန် ရွေးပေးပါ။':'Booking တင်ရာတွင် အခက်အခဲ ရှိပါသည်။ ခဏနေပြီး ထပ်ကြိုးစားပါ သို့မဟုတ် Clinic သို့ ဖုန်းဆက်ပါ။')+'</div>';
+    if(taken) pickDate(bkDate);
+  }finally{
+    btn.disabled=false; btn.textContent='Booking တင်မယ်';
+  }
+}
+
+/* ============ Admin ============ */
+let adminUser = null;
+async function openAdmin(){
+  show('admin');
+  const body=document.getElementById('adminbody');
+  if(sb){
+    const {data} = await sb.auth.getSession();
+    adminUser = data && data.session ? data.session.user : null;
+    if(!adminUser){
+      body.innerHTML = '<h1 style="font-size:22px">Admin Login</h1>'
+        + '<label class="fl">Email</label><input type="email" id="ad-email" placeholder="admin email">'
+        + '<label class="fl">Password</label><input type="password" id="ad-pass" placeholder="password">'
+        + '<div id="aderr"></div><button class="btn" onclick="adminLogin()">Login ဝင်မယ်</button>'
+        + '<div style="height:12px"></div><button class="btn secondary" onclick="goHome()">Home သို့</button>';
+      return;
+    }
+  } else {
+    body.innerHTML = '<h1 style="font-size:22px">Admin (Demo Mode)</h1>'
+      + '<div class="note">Supabase မချိတ်ဆက်ရသေးပါ — Demo Mode တွင် ဤ Browser ၏ Local Data ကိုသာ ပြသပါသည်။ အစစ်အမှန် အသုံးပြုရန် config.js တွင် Supabase URL နှင့် Anon Key ထည့်ပြီး supabase-setup.sql ကို run ပါ။</div>';
+  }
+  renderAdmin();
+}
+async function adminLogin(){
+  const email=document.getElementById('ad-email').value.trim();
+  const pass=document.getElementById('ad-pass').value;
+  const {error} = await sb.auth.signInWithPassword({email, password:pass});
+  if(error){ document.getElementById('aderr').innerHTML='<div class="err">Login မအောင်မြင်ပါ — Email/Password စစ်ဆေးပါ။</div>'; return; }
+  openAdmin();
+}
+async function adminLogout(){ if(sb) await sb.auth.signOut(); goHome(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+async function renderAdmin(){
+  const body=document.getElementById('adminbody');
+  const head = '<h1 style="font-size:22px;text-align:left">Admin Panel</h1>';
+  body.innerHTML = head + '<p style="color:var(--muted)">Data များ ရယူနေပါသည်…</p>';
+  let leads=[], bookings=[];
+  try{ leads=await dbListLeads(); bookings=await dbListBookings(); }
+  catch(e){ body.innerHTML=head+'<div class="err">Data ရယူရာတွင် အခက်အခဲ ရှိပါသည်။</div>'; return; }
+  const today=dateStr(new Date());
+  const pending=bookings.filter(b=>b.status==='Pending').length;
+  const todayCount=bookings.filter(b=>b.booking_date===today).length;
+  const leadById={}; leads.forEach(l=>leadById[l.id]=l);
+  let h = head;
+  h += '<div class="counts"><div><b>'+leads.length+'</b><span>Leads စုစုပေါင်း</span></div><div><b>'+todayCount+'</b><span>ယနေ့ Booking</span></div><div><b>'+pending+'</b><span>Pending</span></div></div>';
+  h += '<input type="text" id="ad-search" placeholder="အမည် / ဖုန်း ရှာရန်" oninput="renderAdminLists()">';
+  h += '<div id="ad-lists"></div>';
+  h += '<div style="height:14px"></div><button class="btn secondary" onclick="adminLogout()">Logout</button>';
+  body.innerHTML=h;
+  window._leads=leads; window._bookings=bookings; window._leadById=leadById;
+  renderAdminLists();
+}
+function renderAdminLists(){
+  const q=(document.getElementById('ad-search').value||'').toLowerCase();
+  const leads=window._leads.filter(l=>!q || (l.name||'').toLowerCase().includes(q) || (l.phone||'').includes(q));
+  const bookings=window._bookings.filter(b=>{ const l=window._leadById[b.lead_id]||{}; return !q || (l.name||'').toLowerCase().includes(q) || (l.phone||'').includes(q) || (b.reference||'').toLowerCase().includes(q); });
+  let h='<h3 style="color:var(--gold2)">Bookings</h3>';
+  if(!bookings.length) h+='<p style="color:var(--muted)">Booking မရှိသေးပါ</p>';
+  else{
+    h+='<table><tr><th>Ref</th><th>အမည်/ဖုန်း</th><th>ရက်/အချိန်</th><th>Status</th></tr>';
+    bookings.forEach(b=>{
+      const l=window._leadById[b.lead_id]||{};
+      h+='<tr><td>'+esc(b.reference)+'</td><td>'+esc(l.name)+'<br>'+esc(l.phone)+'</td><td>'+esc(b.booking_date)+'<br>'+esc(b.time_slot)+'</td>'
+        +'<td><select class="stsel" onchange="chgStatus(\''+b.id+'\',this.value)">'
+        +['Pending','Confirmed','Done','No-show','Cancelled'].map(s=>'<option'+(b.status===s?' selected':'')+'>'+s+'</option>').join('')
+        +'</select></td></tr>';
+    });
+    h+='</table>';
+  }
+  h+='<h3 style="color:var(--gold2);margin-top:22px">Leads</h3>';
+  if(!leads.length) h+='<p style="color:var(--muted)">Lead မရှိသေးပါ</p>';
+  else{
+    h+='<table><tr><th>အမည်/ဖုန်း</th><th>BMI / Goal</th><th>Tier</th><th>ဆေးထိုးမှတ်တမ်း</th><th></th></tr>';
+    leads.forEach(l=>{
+      const inj = l.injection_used ? esc(l.injection_type||'-')+'<br>Dose: '+esc(l.last_dose||'-')+'<br>'+esc(l.injection_when||'')+' / '+esc(l.injection_stopped||'') : 'မထိုးဖူးပါ';
+      const hf = (l.health_flags||[]).join(', ');
+      h+='<tr><td><b>'+esc(l.name)+'</b><br>'+esc(l.phone)+'<br>'+esc(l.gender||'')+' · '+esc(l.age||'')+' နှစ်<br>'+esc(l.height_ft||'')+' ပေ '+esc(l.height_in||'')+' လက်မ · '+esc(l.weight_lb||'')+' lb</td>'
+        +'<td>'+esc(l.bmi||'-')+'<br>'+esc(l.goal_lb_band||'')+(hf?'<br>'+esc(hf):'')+'</td>'
+        +'<td>'+esc(l.recommended_tier||'')+'</td><td>'+inj+'</td>'
+        +'<td><button class="smallbtn" onclick="delLead(\''+l.id+'\')">Delete</button></td></tr>';
+    });
+    h+='</table>';
+  }
+  document.getElementById('ad-lists').innerHTML=h;
+}
+async function chgStatus(id,status){ try{ await dbUpdateBookingStatus(id,status); const b=window._bookings.find(x=>x.id===id); if(b)b.status=status; }catch(e){ alert('Status ပြောင်းရာတွင် အခက်အခဲ ရှိပါသည်'); } }
+async function delLead(id){
+  if(!confirm('ဤ Lead ကို ဖျက်မှာ သေချာပါသလား။ သက်ဆိုင်ရာ Booking များပါ ဖျက်ပါမည်။')) return;
+  try{ await dbDeleteLead(id); renderAdmin(); }catch(e){ alert('ဖျက်ရာတွင် အခက်အခဲ ရှိပါသည်'); }
+}
+
+/* ============ Routing ============ */
+function route(){
+  if(location.hash==='#/admin') openAdmin();
+  else show('home');
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
